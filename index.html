@@ -13,7 +13,7 @@
   <link rel="icon" href="assets/hand-over-fist/hand-over-fist-entertainment-logo.jpg" type="image/jpeg" />
   <link rel="canonical" href="https://innergclaw.github.io/nickle-nine-neet/" />
   <link rel="stylesheet" href="assets/hand-over-fist/brand.css" />
-  <link rel="stylesheet" href="assets/hand-over-fist/light.css" />
+  <link rel="stylesheet" href="assets/hand-over-fist/light.css?v=2" />
   <title>NICKLE NINE NEET | The Queen of Philly</title>
   <script>document.documentElement.classList.add('js', 'intro-pending');</script>
 </head>
@@ -56,8 +56,12 @@
         </div>
         <div class="featured-preview">
           <p id="featured-track">Preview · I MAY BE LIGHT SKIN</p>
-          <audio controls preload="none" aria-labelledby="featured-track" data-featured-preview src="assets/ep/previews/01-i-may-be-light-skin-preview.mp3"></audio>
-          <p data-featured-error role="status"></p>
+          <audio id="featured-audio" controls preload="auto" aria-labelledby="featured-track" data-featured-preview src="assets/ep/previews/01-i-may-be-light-skin-preview.mp3"></audio>
+          <div class="featured-actions" data-featured-actions hidden>
+            <button type="button" data-featured-mute aria-controls="featured-audio">Mute</button>
+            <button type="button" data-featured-stop aria-controls="featured-audio" disabled>Stop</button>
+          </div>
+          <p class="featured-status" data-featured-status role="status"></p>
         </div>
       </div>
       <div class="hero-aside" aria-label="NICKLE NINE NEET official artist portrait">
@@ -100,6 +104,6 @@
   </main>
 
   <footer><div class="shell footer-row"><span>© 2026 NICKLE NINE NEET · HAND OVER FIST Entertainment</span><span>Produced by Pope Platinum Beats · Website by <a href="https://ownyourweb.xyz/">OWNYOURWEB</a></span></div></footer>
-  <script src="assets/hand-over-fist/site.js" defer></script>
+  <script src="assets/hand-over-fist/site.js?v=2" defer></script>
 </body>
 </html>

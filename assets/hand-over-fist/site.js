@@ -2,17 +2,43 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const reveals = document.querySelectorAll('.reveal');
 const smokyIntro = document.querySelector('[data-smoky-intro]');
 const featuredPreview = document.querySelector('[data-featured-preview]');
+const featuredStatus = document.querySelector('[data-featured-status]');
+
+if (featuredPreview) {
+  const actions = document.querySelector('[data-featured-actions]');
+  const mute = actions.querySelector('[data-featured-mute]');
+  const stop = actions.querySelector('[data-featured-stop]');
+
+  actions.hidden = false;
+  mute.addEventListener('click', () => { featuredPreview.muted = !featuredPreview.muted; });
+  featuredPreview.addEventListener('volumechange', () => {
+    mute.textContent = featuredPreview.muted ? 'Unmute' : 'Mute';
+  });
+  stop.addEventListener('click', () => {
+    featuredPreview.pause();
+    featuredPreview.currentTime = 0;
+    featuredStatus.textContent = 'Preview stopped.';
+  });
+  const updateStop = () => {
+    stop.disabled = featuredPreview.paused && featuredPreview.currentTime === 0;
+  };
+  featuredPreview.addEventListener('play', updateStop);
+  featuredPreview.addEventListener('pause', updateStop);
+  featuredPreview.addEventListener('seeked', updateStop);
+  featuredPreview.addEventListener('playing', () => { featuredStatus.textContent = ''; });
+  featuredPreview.addEventListener('error', () => {
+    featuredStatus.textContent = 'The preview could not load. Try the singles page.';
+  });
+}
 
 const startFeaturedPreview = () => {
-  if (!featuredPreview || reducedMotion.matches || document.hidden) return;
-  featuredPreview.play().catch(() => {
-    // Native controls remain available when the browser blocks autoplay.
+  if (!featuredPreview || document.hidden) return;
+  featuredPreview.play().catch((error) => {
+    if (error.name === 'NotAllowedError') {
+      featuredStatus.textContent = 'Press Play to hear the preview.';
+    }
   });
 };
-
-featuredPreview?.addEventListener('error', () => {
-  document.querySelector('[data-featured-error]').textContent = 'The preview could not load. Try the singles page.';
-});
 
 if (smokyIntro) {
   const skipIntro = smokyIntro.querySelector('[data-smoky-skip]');
@@ -20,6 +46,8 @@ if (smokyIntro) {
   let removeTimer = 0;
 
   const removeIntro = () => {
+    window.clearTimeout(leaveTimer);
+    window.clearTimeout(removeTimer);
     smokyIntro.remove();
     document.documentElement.classList.remove('intro-pending');
     startFeaturedPreview();
@@ -39,7 +67,11 @@ if (smokyIntro) {
       window.requestAnimationFrame(() => smokyIntro.classList.add('is-ready'));
     });
     leaveTimer = window.setTimeout(leaveIntro, 2700);
-    skipIntro?.addEventListener('click', leaveIntro, { once: true });
+    // Start within the click so browsers can recognize the visitor's interaction.
+    skipIntro?.addEventListener('click', () => {
+      removeIntro();
+      featuredPreview?.focus();
+    }, { once: true });
     window.addEventListener('pagehide', () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(removeTimer);

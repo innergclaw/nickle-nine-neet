@@ -38,6 +38,21 @@
 .featured-preview p { margin: 0 0 8px; font-size: .79rem; font-weight: 700; }
 .featured-preview p:empty { display: none; }
 .featured-preview audio { display: block; width: 100%; max-width: 360px; color-scheme: light; }
+.featured-actions:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.featured-actions button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--music-accent);
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.featured-actions button:disabled { opacity: .65; cursor: default; }
+.featured-preview .featured-status { margin: 8px 0 0; }
 
 .artist-page .music-button, .release-page .music-button {
   color: #fff;
