@@ -9,22 +9,37 @@ if (featuredPreview) {
   const stop = actions.querySelector('[data-featured-stop]');
 
   actions.hidden = false;
-  mute.addEventListener('click', () => { featuredPreview.muted = !featuredPreview.muted; });
-  featuredPreview.addEventListener('volumechange', () => {
-    mute.textContent = featuredPreview.muted ? 'Unmute' : 'Mute';
+  const updateControls = () => {
+    const playing = !featuredPreview.paused && !featuredPreview.ended;
+    mute.textContent = playing && !featuredPreview.muted ? 'Mute' : 'Sound on';
+    stop.disabled = !playing && (featuredPreview.currentTime === 0 || featuredPreview.ended);
+  };
+
+  mute.addEventListener('click', async () => {
+    if (!featuredPreview.paused && !featuredPreview.ended) {
+      featuredPreview.muted = !featuredPreview.muted;
+      return;
+    }
+
+    featuredPreview.muted = false;
+    try {
+      await featuredPreview.play();
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        featuredStatus.textContent = 'Background music could not start.';
+      }
+    }
   });
   stop.addEventListener('click', () => {
     featuredPreview.pause();
     featuredPreview.currentTime = 0;
-    featuredStatus.textContent = 'Preview stopped.';
+    featuredStatus.textContent = 'Music stopped.';
+    updateControls();
   });
-  const updateStop = () => {
-    stop.disabled = featuredPreview.paused && featuredPreview.currentTime === 0;
-  };
-  updateStop();
-  featuredPreview.addEventListener('play', updateStop);
-  featuredPreview.addEventListener('pause', updateStop);
-  featuredPreview.addEventListener('seeked', updateStop);
+  updateControls();
+  for (const event of ['play', 'pause', 'ended', 'volumechange']) {
+    featuredPreview.addEventListener(event, updateControls);
+  }
   featuredPreview.addEventListener('playing', () => { featuredStatus.textContent = ''; });
   featuredPreview.addEventListener('error', () => {
     featuredStatus.textContent = 'The preview could not load. Try the singles page.';
