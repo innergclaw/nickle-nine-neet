@@ -1,6 +1,5 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const reveals = document.querySelectorAll('.reveal');
-const smokyIntro = document.querySelector('[data-smoky-intro]');
 const featuredPreview = document.querySelector('[data-featured-preview]');
 const featuredStatus = document.querySelector('[data-featured-status]');
 
@@ -22,6 +21,7 @@ if (featuredPreview) {
   const updateStop = () => {
     stop.disabled = featuredPreview.paused && featuredPreview.currentTime === 0;
   };
+  updateStop();
   featuredPreview.addEventListener('play', updateStop);
   featuredPreview.addEventListener('pause', updateStop);
   featuredPreview.addEventListener('seeked', updateStop);
@@ -29,56 +29,6 @@ if (featuredPreview) {
   featuredPreview.addEventListener('error', () => {
     featuredStatus.textContent = 'The preview could not load. Try the singles page.';
   });
-}
-
-const startFeaturedPreview = () => {
-  if (!featuredPreview || document.hidden) return;
-  featuredPreview.play().catch((error) => {
-    if (error.name === 'NotAllowedError') {
-      featuredStatus.textContent = 'Press Play to hear the preview.';
-    }
-  });
-};
-
-if (smokyIntro) {
-  const skipIntro = smokyIntro.querySelector('[data-smoky-skip]');
-  let leaveTimer = 0;
-  let removeTimer = 0;
-
-  const removeIntro = () => {
-    window.clearTimeout(leaveTimer);
-    window.clearTimeout(removeTimer);
-    smokyIntro.remove();
-    document.documentElement.classList.remove('intro-pending');
-    startFeaturedPreview();
-  };
-
-  const leaveIntro = () => {
-    if (smokyIntro.classList.contains('is-leaving')) return;
-    window.clearTimeout(leaveTimer);
-    smokyIntro.classList.add('is-leaving');
-    removeTimer = window.setTimeout(removeIntro, 1080);
-  };
-
-  if (reducedMotion.matches) {
-    removeIntro();
-  } else {
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => smokyIntro.classList.add('is-ready'));
-    });
-    leaveTimer = window.setTimeout(leaveIntro, 2700);
-    // Start within the click so browsers can recognize the visitor's interaction.
-    skipIntro?.addEventListener('click', () => {
-      removeIntro();
-      featuredPreview?.focus();
-    }, { once: true });
-    window.addEventListener('pagehide', () => {
-      window.clearTimeout(leaveTimer);
-      window.clearTimeout(removeTimer);
-    }, { once: true });
-  }
-} else {
-  document.documentElement.classList.remove('intro-pending');
 }
 
 if (reducedMotion.matches || !('IntersectionObserver' in window)) {
