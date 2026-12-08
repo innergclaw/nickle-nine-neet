@@ -1,0 +1,60 @@
+.artist-page, .release-page {
+  --music-accent: oklch(.39 .10 253);
+  --music-paper: oklch(.96 .018 249);
+  color: var(--black);
+  background: #fff;
+}
+
+.artist-page .profile-hero {
+  min-height: auto;
+  padding-block: clamp(36px, 6vw, 88px);
+}
+
+.artist-page .profile-title {
+  font-size: clamp(3rem, 8.4vw, 7rem);
+  letter-spacing: -.04em;
+}
+
+.artist-page .profile-title .line,
+.artist-page .profile-title .chrome { color: var(--black); }
+.artist-page .profile-hero .lede { color: var(--ink-muted); }
+.artist-page .hero-aside { min-height: 0; }
+.artist-page .hero-aside::before { display: none; }
+.artist-page .artist-portrait img,
+.release-page .ep-cover img { filter: brightness(1.13) saturate(1.12); }
+.artist-page .artist-portrait figcaption { background: linear-gradient(transparent, #111); }
+.artist-page .artist-portrait { border-bottom: 5px solid var(--music-accent); }
+.artist-page .fact-strip { background: var(--music-paper); }
+.artist-page .fact span, .artist-page footer { color: var(--ink-muted); }
+.artist-page footer a { color: var(--music-accent); }
+
+.artist-page .featured-preview {
+  margin-top: 24px;
+  padding: 14px 16px;
+  background: var(--music-paper);
+  color: var(--music-accent);
+}
+
+.featured-preview p { margin: 0 0 8px; font-size: .79rem; font-weight: 700; }
+.featured-preview p:empty { display: none; }
+.featured-preview audio { display: block; width: 100%; max-width: 360px; color-scheme: light; }
+
+.artist-page .music-button, .release-page .music-button {
+  color: #fff;
+  background: var(--music-accent);
+  box-shadow: none;
+}
+
+.artist-page :is(.hero-actions, .featured-preview) :focus-visible,
+.release-page .music-button:focus-visible { outline-color: var(--music-accent); }
+.artist-page .final-cta { color: var(--black); background: var(--music-paper); }
+.artist-page .final-cta :is(p, .eyebrow) { color: var(--ink-muted); }
+.artist-page .final-cta .secondary { color: var(--black); box-shadow: inset 0 0 0 1px var(--ink-muted); }
+.release-page .track-play.is-playing, .release-page .track-progress span { background: var(--music-accent); }
+.release-page .track-play, .release-page .track-buy, .release-page .track-copy p { font-size: .75rem; }
+.release-page .track-list { border-top: 3px solid var(--music-accent); }
+
+@media (max-width: 720px) {
+  .release-page .hero-actions { grid-template-columns: minmax(0, 1fr); }
+  .artist-page .profile-hero { gap: 24px; }
+}

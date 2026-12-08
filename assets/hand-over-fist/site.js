@@ -1,6 +1,18 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const reveals = document.querySelectorAll('.reveal');
 const smokyIntro = document.querySelector('[data-smoky-intro]');
+const featuredPreview = document.querySelector('[data-featured-preview]');
+
+const startFeaturedPreview = () => {
+  if (!featuredPreview || reducedMotion.matches || document.hidden) return;
+  featuredPreview.play().catch(() => {
+    // Native controls remain available when the browser blocks autoplay.
+  });
+};
+
+featuredPreview?.addEventListener('error', () => {
+  document.querySelector('[data-featured-error]').textContent = 'The preview could not load. Try the singles page.';
+});
 
 if (smokyIntro) {
   const skipIntro = smokyIntro.querySelector('[data-smoky-skip]');
@@ -10,6 +22,7 @@ if (smokyIntro) {
   const removeIntro = () => {
     smokyIntro.remove();
     document.documentElement.classList.remove('intro-pending');
+    startFeaturedPreview();
   };
 
   const leaveIntro = () => {
