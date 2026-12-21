@@ -5,7 +5,7 @@
   "releaseType": "Debut EP",
   "currency": "usd",
   "status": "previews-live",
-  "checkoutStatus": "awaiting-secure-commerce-connection",
+  "checkoutStatus": "stripe-payment-links-live",
   "products": {
     "singleTrackPriceCents": 299,
     "fullEpPriceCents": 1499
@@ -18,6 +18,9 @@
       "previewStatus": "live",
       "previewFile": "assets/ep/previews/01-i-may-be-light-skin-preview.mp3",
       "deliveryStatus": "awaiting-audio-master",
+      "stripePaymentLink": "https://buy.stripe.com/28E6oH6mggZn7vIc228IU00",
+      "stripeProductId": "prod_Vqe00ew2CftpDb",
+      "stripePriceId": "price_1UowitIhVKvLiuv9hjCegTMd",
       "preview": {
         "startSeconds": 30,
         "durationSeconds": 30,
@@ -33,6 +36,9 @@
       "previewStatus": "live",
       "previewFile": "assets/ep/previews/02-i-wish-a-bitch-would-preview-v2.mp3",
       "deliveryStatus": "awaiting-audio-master",
+      "stripePaymentLink": "https://buy.stripe.com/6oU6oHcKE7oN17kc228IU01",
+      "stripeProductId": "prod_Vqe0RIv6S95dyF",
+      "stripePriceId": "price_1UowiwIhVKvLiuv9W88MKFZY",
       "preview": {
         "startSeconds": 59.5,
         "durationSeconds": 37,
@@ -47,6 +53,9 @@
       "previewStatus": "live",
       "previewFile": "assets/ep/previews/03-comfortability-preview-v2.mp3",
       "deliveryStatus": "awaiting-audio-master",
+      "stripePaymentLink": "https://buy.stripe.com/6oUbJ1aCw6kJbLYeaa8IU02",
+      "stripeProductId": "prod_Vqe02xPyyUg8yh",
+      "stripePriceId": "price_1UowiwIhVKvLiuv9NrZGNjdo",
       "preview": {
         "startSeconds": 59.5,
         "durationSeconds": 75,
@@ -61,6 +70,9 @@
       "previewStatus": "live",
       "previewFile": "assets/ep/previews/04-on-the-wire-preview-v2.mp3",
       "deliveryStatus": "awaiting-audio-master",
+      "stripePaymentLink": "https://buy.stripe.com/4gM4gz4e8gZn2boc228IU03",
+      "stripeProductId": "prod_Vqe00W715Bxjse",
+      "stripePriceId": "price_1UowiwIhVKvLiuv9oHRglqbG",
       "preview": {
         "startSeconds": 43.5,
         "durationSeconds": 61.5,
@@ -75,6 +87,9 @@
       "previewStatus": "live",
       "previewFile": "assets/ep/previews/05-run-em-off-the-corner-preview-v2.mp3",
       "deliveryStatus": "awaiting-audio-master",
+      "stripePaymentLink": "https://buy.stripe.com/4gM7sL3a4bF35nA6HI8IU04",
+      "stripeProductId": "prod_Vqe0KQBW7vegk2",
+      "stripePriceId": "price_1UowiwIhVKvLiuv9tGTEXjVn",
       "preview": {
         "startSeconds": 63.8,
         "durationSeconds": 40.5,
