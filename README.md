@@ -2,9 +2,11 @@
 
 Official artist profile for NICKLE NINE NEET, presented by HAND OVER FIST Entertainment.
 
-Live site: https://innergclaw.github.io/nickle-nine-neet/
+Live site: https://nicklenineneet.com/
 
-EP previews: https://innergclaw.github.io/nickle-nine-neet/ep.html
+EP previews: https://nicklenineneet.com/ep.html
+
+Artist profile: https://nicklenineneet.com/profile.html
 
 ## Storefront
 
