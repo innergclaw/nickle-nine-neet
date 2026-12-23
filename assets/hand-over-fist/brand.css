@@ -765,6 +765,7 @@ h3 { margin: 0; font-size: 1.2rem; letter-spacing: -0.035em; line-height: 1.18; 
 .release-page .track-play.is-playing .track-play-icon { color: var(--black); background: var(--white); }
 .track-buy { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding-inline: 13px; color: var(--white); background: var(--black); border: 0; box-shadow: 0 0 0 1px var(--black); font: inherit; font-size: 0.63rem; font-weight: 820; letter-spacing: 0.075em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition-property: color, background-color, transform, box-shadow; transition-duration: 180ms; transition-timing-function: var(--ease-out); }
 .track-buy:active { transform: scale(0.96); }
+.track-buy:disabled { opacity: 0.58; cursor: not-allowed; }
 .track-buy:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
 .track-buy strong { font-size: 0.72rem; font-variant-numeric: tabular-nums; }
 .release-page .ep-purchase { padding-block: 110px 136px; }

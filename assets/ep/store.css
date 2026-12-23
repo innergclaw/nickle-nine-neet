@@ -22,7 +22,8 @@
 .release-page .track-play, .release-page .track-buy { min-height: 48px; letter-spacing: .025em; }
 .release-page .track-play-icon { flex-shrink: 0; }
 .release-page .track-play:focus-visible { outline-color: #111; }
-.release-page .track-buy { opacity: 1; }
+.release-page .track-buy:disabled { opacity: .65; cursor: not-allowed; }
+.release-page .track-buy:enabled, .release-page a.track-buy { opacity: 1; }
 .release-page .track-buy:focus-visible { outline-color: #111; }
 .release-page .player-status { margin: 0; color: #8c2424; font-size: .85rem; }
 .release-page .player-status:not(:empty) { margin-bottom: 12px; }
@@ -50,3 +51,11 @@
   .release-page .ep-sales-note a { display: block; margin: 10px 0 0; }
   .release-page .purchase-included { grid-template-columns: 1fr; gap: 18px; padding-block: 28px 22px; }
 }
+
+.release-page .track-card .track-controls { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+.release-page .track-buy[hidden] { display: none; }
+.release-page .track-buy:enabled, .release-page a.track-buy { cursor: pointer; opacity: 1; text-decoration: none; }
+.release-page .track-buy:focus-visible { outline: 3px solid var(--music-accent); outline-offset: 4px; }
+.release-page #delivery { padding: 1rem; background: #f5f3ee; color: #181716; margin-bottom: 1rem; scroll-margin-top: 120px; }
+.release-page #delivery p { margin: 0 0 .5rem; }
+.release-page .track-card { scroll-margin-top: 110px; }
