@@ -82,6 +82,17 @@ if (previewPlayer) {
   previewAudio.preload = 'none';
   let activeButton = null;
   let playRequest = 0;
+  const side = document.querySelector('[data-side-player]');
+  const syncSide = () => {
+    if (!side) return;
+    const button = activeButton || previewButtons[0];
+    side.textContent = previewAudio.paused ? '▶ Play' : 'Ⅱ Pause';
+    side.setAttribute('aria-label', side.textContent.slice(2) + ' ' + button.dataset.title);
+  };
+  side?.addEventListener('click', () => (activeButton || previewButtons[0]).click());
+  for (const event of ['playing', 'pause', 'ended', 'error']) {
+    previewAudio.addEventListener(event, syncSide);
+  }
 
   const resetButton = (button) => {
     if (!button) return;
@@ -127,10 +138,12 @@ if (previewPlayer) {
         await previewAudio.play();
         if (request !== playRequest) return;
         setPlayingButton(button);
-      } catch {
+      } catch (error) {
         if (request !== playRequest) return;
         resetButton(button);
         activeButton = null;
+        syncSide();
+        if (error.name === 'NotAllowedError') return;
         if (playerStatus) playerStatus.textContent = 'This preview could not load. Please try again.';
       }
     });
@@ -153,4 +166,10 @@ if (previewPlayer) {
     activeButton = null;
     if (playerStatus) playerStatus.textContent = 'This preview could not load. Please try again.';
   });
+
+  if (side && previewButtons.length) {
+    side.hidden = false;
+    syncSide();
+    if (!location.hash || location.hash === '#tracklist') previewButtons[0].click();
+  }
 }
