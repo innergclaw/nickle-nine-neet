@@ -16,32 +16,31 @@
       "title": "I MAY BE LIGHT SKIN",
       "sourceStatus": "received-video-source",
       "previewStatus": "live",
-      "previewFile": "assets/ep/previews/01-i-may-be-light-skin-preview.mp3",
+      "previewFile": "assets/ep/previews/01-i-may-be-light-skin-preview-90.mp3",
       "deliveryStatus": "awaiting-audio-master",
       "stripePaymentLink": "https://buy.stripe.com/28E6oH6mggZn7vIc228IU00",
       "stripeProductId": "prod_Vqe00ew2CftpDb",
       "stripePriceId": "price_1UowitIhVKvLiuv9hjCegTMd",
       "preview": {
         "startSeconds": 30,
-        "durationSeconds": 30,
+        "durationSeconds": 90,
         "fadeInSeconds": 1.25,
-        "fadeOutSeconds": 1.25
-      },
-      "previewUpdateStatus": "awaiting-full-source-file"
+        "fadeOutSeconds": 2
+      }
     },
     {
       "number": 2,
       "title": "I WISH A BITCH WOULD",
       "sourceStatus": "received-video-source",
       "previewStatus": "live",
-      "previewFile": "assets/ep/previews/02-i-wish-a-bitch-would-preview-v2.mp3",
+      "previewFile": "assets/ep/previews/02-i-wish-a-bitch-would-preview-90.mp3",
       "deliveryStatus": "awaiting-audio-master",
       "stripePaymentLink": "https://buy.stripe.com/6oU6oHcKE7oN17kc228IU01",
       "stripeProductId": "prod_Vqe0RIv6S95dyF",
       "stripePriceId": "price_1UowiwIhVKvLiuv9W88MKFZY",
       "preview": {
         "startSeconds": 59.5,
-        "durationSeconds": 37,
+        "durationSeconds": 90,
         "fadeInSeconds": 0.1,
         "fadeOutSeconds": 2
       }
@@ -51,14 +50,14 @@
       "title": "COMFORTABILITY",
       "sourceStatus": "received-video-source",
       "previewStatus": "live",
-      "previewFile": "assets/ep/previews/03-comfortability-preview-v2.mp3",
+      "previewFile": "assets/ep/previews/03-comfortability-preview-90.mp3",
       "deliveryStatus": "awaiting-audio-master",
       "stripePaymentLink": "https://buy.stripe.com/6oUbJ1aCw6kJbLYeaa8IU02",
       "stripeProductId": "prod_Vqe02xPyyUg8yh",
       "stripePriceId": "price_1UowiwIhVKvLiuv9NrZGNjdo",
       "preview": {
         "startSeconds": 59.5,
-        "durationSeconds": 75,
+        "durationSeconds": 90,
         "fadeInSeconds": 0.1,
         "fadeOutSeconds": 2
       }
@@ -68,14 +67,14 @@
       "title": "ON THE WIRE",
       "sourceStatus": "received-video-source",
       "previewStatus": "live",
-      "previewFile": "assets/ep/previews/04-on-the-wire-preview-v2.mp3",
+      "previewFile": "assets/ep/previews/04-on-the-wire-preview-90.mp3",
       "deliveryStatus": "awaiting-audio-master",
       "stripePaymentLink": "https://buy.stripe.com/4gM4gz4e8gZn2boc228IU03",
       "stripeProductId": "prod_Vqe00W715Bxjse",
       "stripePriceId": "price_1UowiwIhVKvLiuv9oHRglqbG",
       "preview": {
         "startSeconds": 43.5,
-        "durationSeconds": 61.5,
+        "durationSeconds": 90,
         "fadeInSeconds": 0.1,
         "fadeOutSeconds": 2
       }
@@ -85,14 +84,14 @@
       "title": "RUN EM OFF THE CORNER",
       "sourceStatus": "received-video-source",
       "previewStatus": "live",
-      "previewFile": "assets/ep/previews/05-run-em-off-the-corner-preview-v2.mp3",
+      "previewFile": "assets/ep/previews/05-run-em-off-the-corner-preview-90.mp3",
       "deliveryStatus": "awaiting-audio-master",
       "stripePaymentLink": "https://buy.stripe.com/4gM7sL3a4bF35nA6HI8IU04",
       "stripeProductId": "prod_Vqe0KQBW7vegk2",
       "stripePriceId": "price_1UowiwIhVKvLiuv9tGTEXjVn",
       "preview": {
         "startSeconds": 63.8,
-        "durationSeconds": 40.5,
+        "durationSeconds": 90,
         "fadeInSeconds": 0.1,
         "fadeOutSeconds": 2
       }
@@ -100,7 +99,7 @@
   ],
   "previewPolicy": {
     "timing": "per-track",
-    "updated": "2026-09-08",
-    "note": "Track 1 retains its existing preview pending the full source file. Tracks 2 through 5 use the review cuts authorized for publication."
+    "updated": "2026-12-23",
+    "note": "All five previews run 90 seconds from their original cue points with a two-second fade-out."
   }
 }
