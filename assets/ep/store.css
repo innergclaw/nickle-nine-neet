@@ -22,7 +22,9 @@
 .release-page .track-play, .release-page .track-buy { min-height: 48px; letter-spacing: .025em; }
 .release-page .track-play-icon { flex-shrink: 0; }
 .release-page .track-play:focus-visible { outline-color: #111; }
-.release-page .track-buy { opacity: .65; }
+.release-page .track-buy:disabled { opacity: .65; cursor: not-allowed; }
+.release-page .track-buy:enabled, .release-page a.track-buy { opacity: 1; }
+.release-page .track-buy:focus-visible { outline-color: #111; }
 .release-page .player-status { margin: 0; color: #8c2424; font-size: .85rem; }
 .release-page .player-status:not(:empty) { margin-bottom: 12px; }
 .release-page .ep-sales-note { padding-bottom: 30px; color: #555; font-size: .8rem; line-height: 1.6; }
