@@ -21,7 +21,7 @@
 .artist-page .hero-aside { min-height: 0; }
 .artist-page .hero-aside::before { display: none; }
 .artist-page .artist-portrait img,
-.release-page .ep-cover img { filter: brightness(1.13) saturate(1.12); }
+.release-page .ep-cover img { filter: brightness(1.70) contrast(.91) saturate(1.01); }
 .artist-page .artist-portrait figcaption { background: linear-gradient(transparent, #111); }
 .artist-page .artist-portrait { border-bottom: 5px solid var(--music-accent); }
 .artist-page .fact-strip { background: var(--music-paper); }
